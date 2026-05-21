@@ -1,0 +1,22 @@
+Phân tích vấn đề
+
+Việc chèn thủ công logic đo thời gian bằng System.currentTimeMillis()
+vào từng phương thức đã vi phạm các nguyên tắc thiết kế sau
+
+1. Single Responsibility Principle (SRP)
+- Mỗi class chỉ nên có một trách nhiệm duy nhất.
+- TransactionService đáng lẽ chỉ nên xử lý nghiệp vụ giao dịch,
+nhưng hiện tại còn phải đảm nhiệm thêm việc đo hiệu năng và ghi log.
+=> Class có nhiều trách nhiệm.
+
+2. Logic nghiệp vụ và logic ghi log bị trộn lẫn vào nhau.
+Điều này làm code:
+- khó đọc
+- khó bảo trì
+- khó mở rộng
+
+3. Code Duplication
+Đoạn mã: bị lặp lại ở nhiều phương thức
+long startTime = System.currentTimeMillis();
+long endTime = System.currentTimeMillis();
+-> Nếu cần thay đổi cách log thì phải sửa ở rất nhiều nơi.
